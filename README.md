@@ -1,1 +1,1 @@
-# Automorphic.github.io
+# Automorphic
