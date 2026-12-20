@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning How to Learn: notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  body{font-size:1.1rem}
+  main.note{max-width:44rem;padding-top:0}
+  .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);margin:0 -1.25rem 2rem;padding:.7rem 1.25rem;display:flex;gap:1rem;align-items:center;font-family:"Instrument Sans",system-ui,sans-serif;font-size:.92rem}
+  .bar a{color:var(--muted);text-decoration:none}
+  details.toc{position:relative}
+  details.toc summary{cursor:pointer;border:1px solid var(--rule);border-radius:6px;padding:.25rem .8rem;list-style:none;color:var(--ink)}
+  details.toc summary::-webkit-details-marker{display:none}
+  details.toc nav{position:absolute;top:2.4rem;left:0;width:min(24rem,88vw);max-height:70vh;overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:.8rem 1rem}
+  details.toc ul{list-style:none;margin:0;padding-left:1rem}
+  details.toc nav>ul{padding-left:0}
+  details.toc li{margin:.25rem 0}
+  details.toc a{color:var(--ink)}
+  .sub{color:var(--muted);margin:-.25rem 0 2rem}
+  h2{font-size:1.55rem;margin:3rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);line-height:1.25}
+  h2 .header-section-number::before{content:"Week "}
+  h2 .header-section-number{color:var(--muted);margin-right:.5rem;font-weight:400}
+  h3{font-size:1.2rem;margin:2rem 0 .6rem}
+  h3 .header-section-number{color:var(--muted);margin-right:.4rem;font-weight:400}
+  li{margin:.3rem 0}
+  img{max-width:100%;height:auto}
+  p>img{display:block;margin:1.25rem auto;background:#fff;border-radius:8px;padding:.9rem}
+  .center{text-align:center}
+  table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.98rem}
+  td,th{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.5rem .6rem;vertical-align:top;text-align:left}
+  .summarybox,.keybox,.tipbox{border-left:3px solid var(--c);background:var(--bg);border-radius:0 6px 6px 0;padding:.6rem 1.1rem;margin:1.5rem 0}
+  .summarybox{--c:#2e7d32;--bg:rgba(46,125,50,.10)}
+  .keybox{--c:#b26a00;--bg:rgba(178,106,0,.10)}
+  .tipbox{--c:#1f4e8c;--bg:rgba(31,78,140,.10)}
+  @media (prefers-color-scheme:dark){.summarybox{--c:#6fcf76;--bg:rgba(111,207,118,.10)}.keybox{--c:#f0b24a;--bg:rgba(240,178,74,.10)}.tipbox{--c:#8fb6ec;--bg:rgba(143,182,236,.10)}}
+  .boxtitle{font-weight:600;color:var(--c);margin:.2rem 0 .3rem}
+  .boxtitle p{margin:0}
+  .summarybox ul,.keybox ul,.tipbox ul{margin:.3rem 0}
+</style>
+<script defer=""
+src="/usr/share/javascript/katex/katex.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+</script>
+<link rel="stylesheet"
+href="/usr/share/javascript/katex/katex.min.css" />
+</head><body><main class="note">
+<div class="bar"><a href="../index.html">Home</a><a href="index.html">Winter Projects &rsquo;26</a>
+<details class="toc"><summary>Contents</summary>
+<nav id="TOC" role="doc-toc"><ul>
+<li><a href="#what-is-learning-focus-memory"
+id="toc-what-is-learning-focus-memory"><span
+class="toc-section-number">1</span> What is learning, focus &amp;
+memory</a>
+<ul>
+<li><a href="#what-is-learning" id="toc-what-is-learning"><span
+class="toc-section-number">1.1</span> What is learning?</a></li>
+<li><a href="#a-little-dalí-will-do-you"
+id="toc-a-little-dalí-will-do-you"><span
+class="toc-section-number">1.2</span> A little Dalí will do you</a></li>
+<li><a href="#procrastination-preview"
+id="toc-procrastination-preview"><span
+class="toc-section-number">1.3</span> Procrastination preview</a></li>
+<li><a href="#practice-makes-permanent"
+id="toc-practice-makes-permanent"><span
+class="toc-section-number">1.4</span> Practice makes permanent</a></li>
+<li><a href="#introduction-to-memory"
+id="toc-introduction-to-memory"><span
+class="toc-section-number">1.5</span> Introduction to memory</a></li>
+<li><a href="#interview-with-terrence-sejnowski"
+id="toc-interview-with-terrence-sejnowski"><span
+class="toc-section-number">1.6</span> Interview with Terrence
+Sejnowski</a></li>
+<li><a href="#summary" id="toc-summary"><span
+class="toc-section-number">1.7</span> Summary</a></li>
+</ul></li>
+<li><a href="#chunking" id="toc-chunking"><span
+class="toc-section-number">2</span> Chunking</a>
+<ul>
+<li><a href="#what-is-a-chunk" id="toc-what-is-a-chunk"><span
+class="toc-section-number">2.1</span> What is a chunk?</a></li>
+<li><a href="#how-to-form-a-chunk" id="toc-how-to-form-a-chunk"><span
+class="toc-section-number">2.2</span> How to form a chunk</a></li>
+<li><a href="#illusions-of-competence"
+id="toc-illusions-of-competence"><span
+class="toc-section-number">2.3</span> Illusions of competence</a></li>
+<li><a href="#what-motivates-you" id="toc-what-motivates-you"><span
+class="toc-section-number">2.4</span> What motivates you?</a></li>
+<li><a href="#the-value-of-a-library-of-chunks"
+id="toc-the-value-of-a-library-of-chunks"><span
+class="toc-section-number">2.5</span> The value of a library of
+chunks</a></li>
+<li><a href="#overlearning-einstellung-and-interleaving"
+id="toc-overlearning-einstellung-and-interleaving"><span
+class="toc-section-number">2.6</span> Overlearning, Einstellung and
+interleaving</a></li>
+<li><a href="#summary-1" id="toc-summary-1"><span
+class="toc-section-number">2.7</span> Summary</a></li>
+</ul></li>
+<li><a href="#procrastination-memory"
+id="toc-procrastination-memory"><span
+class="toc-section-number">3</span> Procrastination &amp; memory</a>
+<ul>
+<li><a href="#tackling-procrastination"
+id="toc-tackling-procrastination"><span
+class="toc-section-number">3.1</span> Tackling procrastination</a></li>
+<li><a href="#zombies-everywhere" id="toc-zombies-everywhere"><span
+class="toc-section-number">3.2</span> Zombies everywhere</a></li>
+<li><a href="#surfs-up-process-vs.-product"
+id="toc-surfs-up-process-vs.-product"><span
+class="toc-section-number">3.3</span> Surf’s up! Process
+vs. product</a></li>
+<li><a href="#harnessing-your-zombies-to-help-you"
+id="toc-harnessing-your-zombies-to-help-you"><span
+class="toc-section-number">3.4</span> Harnessing your zombies to help
+you</a></li>
+<li><a href="#juggling-life-and-learning"
+id="toc-juggling-life-and-learning"><span
+class="toc-section-number">3.5</span> Juggling life and
+learning</a></li>
+<li><a href="#summing-up-procrastination"
+id="toc-summing-up-procrastination"><span
+class="toc-section-number">3.6</span> Summing up
+procrastination</a></li>
+<li><a href="#diving-deeper-into-memory"
+id="toc-diving-deeper-into-memory"><span
+class="toc-section-number">3.7</span> Diving deeper into memory</a></li>
+<li><a href="#what-is-long-term-memory"
+id="toc-what-is-long-term-memory"><span
+class="toc-section-number">3.8</span> What is long-term memory?</a></li>
+<li><a href="#creating-meaningful-groups"
+id="toc-creating-meaningful-groups"><span
+class="toc-section-number">3.9</span> Creating meaningful
+groups</a></li>
+<li><a href="#summary-2" id="toc-summary-2"><span
+class="toc-section-number">3.10</span> Summary</a></li>
+</ul></li>
+</ul></nav>
+</details></div>
+<h1>Learning How to Learn</h1>
+<p class="sub">Personal notes on the Coursera
+course &nbsp;|&nbsp; <a href="learning_how_to_learn_notes.pdf">PDF</a> &nbsp;|&nbsp; <a href="learning_how_to_learn_notes.tex">LaTeX source</a></p>
+<h2 data-number="1" id="what-is-learning-focus-memory"><span
+class="header-section-number">1</span> What is learning, focus &amp;
+memory</h2>
+<h3 data-number="1.1" id="what-is-learning"><span
+class="header-section-number">1.1</span> What is learning?</h3>
+<p>What should you do when you cannot figure something out? There are
+two fundamentally different ways of thinking:</p>
+<ul>
+<li><p><strong>Focused mode</strong> – concentrating on a problem using
+patterns that <em>already exist</em> in your brain.</p></li>
+<li><p><strong>Diffuse mode</strong> – the neural “rest state”. It gives
+thoughts more room to wander, which is what you need when the problem
+requires <em>new ideas</em>.</p></li>
+</ul>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-1.svg" alt="image" /></p>
+</div>
+<h3 data-number="1.2" id="a-little-dalí-will-do-you"><span
+class="header-section-number">1.2</span> A little Dalí will do you</h3>
+<p>Using focused and diffuse modes together:</p>
+<ul>
+<li><p><strong>A painter’s example (Salvador Dalí):</strong> he would
+fall asleep holding keys in his hand. When the keys dropped on the floor
+and woke him, he drew whatever he had just seen in that half-asleep
+state.</p></li>
+<li><p><strong>Thomas Edison:</strong> you need to do a little work
+every day.</p></li>
+</ul>
+<div class="summarybox">
+<div class="boxtitle">
+<p>Summary</p>
+</div>
+<ul>
+<li><p>Analogies can help you learn.</p></li>
+<li><p>Two modes exist: focused and diffuse.</p></li>
+<li><p>Learning takes time.</p></li>
+</ul>
+</div>
+<h3 data-number="1.3" id="procrastination-preview"><span
+class="header-section-number">1.3</span> Procrastination preview</h3>
+<p>When you look at something you do not want to do, the <strong>insular
+cortex</strong> (the part of the brain linked to discomfort) registers
+an unhappy feeling and looks for a way to stop it.</p>
+<ol>
+<li><p>You feel an unhappy feeling.</p></li>
+<li><p>You funnel your attention onto a more pleasant task.</p></li>
+<li><p>You feel happy – but only <em>temporarily</em>.</p></li>
+</ol>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-2.svg" alt="image" /></p>
+</div>
+<div class="tipbox">
+<div class="boxtitle">
+<p>Trick: the Pomodoro technique</p>
+</div>
+<p>Work for <strong>25 minutes</strong> of focus without interruption,
+then give yourself a <strong>reward</strong>.</p>
+</div>
+<h3 data-number="1.4" id="practice-makes-permanent"><span
+class="header-section-number">1.4</span> Practice makes permanent</h3>
+<ul>
+<li><p>In mathematics there are not many analogies – the terms are more
+abstract. (What about love, hate, hope? Those are emotions: we can
+<em>feel</em> them. Abstract mathematics has no such handle, so it needs
+more repetition.)</p></li>
+<li><p>When you want to learn something, study hard by
+<strong>focusing</strong>.</p></li>
+<li><p>Then take a break and shift your focus to something different for
+a while. During this time your brain’s <strong>diffuse mode</strong> can
+work in the background and strengthen the concepts.</p></li>
+<li><p>Pomodoro also helps with procrastination.</p></li>
+</ul>
+<h3 data-number="1.5" id="introduction-to-memory"><span
+class="header-section-number">1.5</span> Introduction to memory</h3>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-3.svg" alt="image" /></p>
+</div>
+<p><strong>Spaced repetition:</strong> extend your practice over a
+number of days instead of cramming everything into one session. Each
+repeat slows the forgetting.</p>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-4.svg" alt="image" /></p>
+</div>
+<h3 data-number="1.6" id="interview-with-terrence-sejnowski"><span
+class="header-section-number">1.6</span> Interview with Terrence
+Sejnowski</h3>
+<p><em>Computational neuroscientist.</em></p>
+<ul>
+<li><p><strong>Learning something new:</strong> learn from experts, even
+in a boring lecture. There is no simple trick, but <em>ask
+questions</em> to the instructor (active engagement).</p></li>
+<li><p><strong>Diffuse mode:</strong> walking or jogging helps in coming
+up with examples.</p></li>
+<li><p><strong>Multitasking:</strong> you cannot consciously do two
+things at the same time – they get mixed up. What we call multitasking
+is really switching back and forth between tasks.</p></li>
+<li><p><strong>Applying neuroscience to learning:</strong> in the
+hippocampus, new neurons are born even in adulthood. Exercise helps
+produce such new neurons.</p></li>
+<li><p><strong>Environment:</strong> animals in an environment rich in
+interaction (rather than a bare cage) form stronger neural connections.
+So socialize and surround yourself with people.</p></li>
+<li><p><strong>Working effectively:</strong> a creative environment
+enhances your creativity. Isolated geniuses exist, but that is not the
+case for everyone.</p></li>
+<li><p><strong>Test-taking is a skill:</strong> do not get hung up when
+you cannot get something.</p></li>
+<li><p><strong>Staying creative:</strong> success does not necessarily
+come from being smart – it needs passion and persistence. Do not give
+up.</p></li>
+</ul>
+<h3 data-number="1.7" id="summary"><span
+class="header-section-number">1.7</span> Summary</h3>
+<div class="summarybox">
+<div class="boxtitle">
+<p>Summary</p>
+</div>
+<ul>
+<li><p>Focused and diffuse thinking: remember the pinball analogy – more
+concentration for focused thought, more room for thinking in diffuse
+mode.</p></li>
+<li><p>Use the Pomodoro technique to help with procrastination.</p></li>
+<li><p>Practice with repetition, especially for abstract
+topics.</p></li>
+<li><p>Working memory has about <strong>4 slots</strong>, and things can
+fall off it. For the long term, practise so that things get stored in
+long-term memory (repetitive practice).</p></li>
+<li><p>Sleep the night before, and exercise, both help
+learning.</p></li>
+</ul>
+</div>
+<h2 data-number="2" id="chunking"><span
+class="header-section-number">2</span> Chunking</h2>
+<p><em>Chunks are compact packages of information that you can access
+easily.</em> Related topics: illusions of competence, overlearning,
+interleaving.</p>
+<h3 data-number="2.1" id="what-is-a-chunk"><span
+class="header-section-number">2.1</span> What is a chunk?</h3>
+<ul>
+<li><p>Chunking is the mental leap that unites bits of information
+through <strong>meaning</strong>.</p></li>
+<li><p>Working memory has no interlocking feature: in chunking, the four
+slots focus on connecting parts of the brain to tie ideas
+together.</p></li>
+<li><p>Under stress it is hard to make those connections.</p></li>
+<li><p>One of the first steps to expertise in academic topics is to
+create <strong>conceptual chunks</strong> that gather bits of
+information through meaning.</p></li>
+<li><p>A chunk is a <em>network of neurons</em> that are used to firing
+together, so that you can think a thought or perform an action smoothly
+and effectively.</p></li>
+<li><p>Focused practice and repetition create strong memory traces,
+which help create chunks.</p></li>
+<li><p>The path to expertise is built little by little – small chunks
+can become larger chunks.</p></li>
+</ul>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-5.svg" alt="image" /></p>
+</div>
+<h3 data-number="2.2" id="how-to-form-a-chunk"><span
+class="header-section-number">2.2</span> How to form a chunk</h3>
+<p><strong>Part 1.</strong> When learning new mathematics you are given
+sample problems because there is so much cognitive load on your brain.
+In solved examples, figure out <em>why</em> each step is taken the way
+it is.</p>
+<p><strong>Part 2.</strong> Chunking in history is different from
+chunking in chemistry, but the steps are similar:</p>
+<ol>
+<li><p>Focus your <strong>undivided attention</strong> on the
+information you want to chunk.</p></li>
+<li><p>Understand the <strong>basic idea</strong>.</p></li>
+<li><p>Gain <strong>context</strong>: see not just <em>how</em> but
+<em>when</em> you can use this chunk.</p></li>
+<li><p>Go beyond the initial problem and see broadly – repeat and
+practise with related and unrelated problems.</p></li>
+</ol>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-6.svg" alt="image" /></p>
+</div>
+<p><strong>Big picture:</strong> skim the material or listen to an audio
+lecture, learn the major concepts first, then fill in the gaps (and use
+your chunks).</p>
+<h3 data-number="2.3" id="illusions-of-competence"><span
+class="header-section-number">2.3</span> Illusions of competence</h3>
+<ul>
+<li><p><strong>Recall:</strong> re-reading is almost useless. Retrieving
+knowledge from memory helps deep learning and forming chunks, and frees
+space in working memory.</p></li>
+<li><p>It is important to practise <strong>problem solving</strong>, not
+just look at solutions. You must have the information persistent in your
+memory.</p></li>
+<li><p><strong>Highlighting and underlining</strong> must be done
+carefully – fewer highlights.</p></li>
+<li><p>Looking at a book can make you feel you are learning it.
+<strong>Test yourself</strong> (mini-testing) on what you are
+learning.</p></li>
+<li><p><strong>Value of making mistakes:</strong> mistakes show where
+your thinking needs correcting.</p></li>
+<li><p>Recalling material <em>outside</em> the place where you learned
+it, and spacing your study, also help.</p></li>
+</ul>
+<h3 data-number="2.4" id="what-motivates-you"><span
+class="header-section-number">2.4</span> What motivates you?</h3>
+<p><em>Neuromodulators</em> (chemicals in the brain):</p>
+<div class="center">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Acetylcholine</strong></td>
+<td style="text-align: left;">Helps form connections between neurons
+while you focus.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Dopamine</strong></td>
+<td style="text-align: left;">Reward signal; affects decision making. It
+motivates you to do something that gives a huge reward later. Lack of
+dopamine makes you not feel like doing things you used to like.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Serotonin</strong></td>
+<td style="text-align: left;">Affects social life; linked to risk-taking
+behaviour.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Source: brainfacts.org.</em></p>
+<h3 data-number="2.5" id="the-value-of-a-library-of-chunks"><span
+class="header-section-number">2.5</span> The value of a library of
+chunks</h3>
+<ul>
+<li><p>The ability to combine chunks helps generate innovations.
+Gradually build chunks in your mind.</p></li>
+<li><p>Chunking is not the only thing, but it is an important
+thing.</p></li>
+<li><p><strong>Transfer:</strong> the diffuse mode can help connect
+multiple chunks together.</p></li>
+</ul>
+<p>Two ways to build a library of chunks:</p>
+<ol>
+<li><p><strong>Sequential:</strong> each small step leads to the
+solution (focused mode).</p></li>
+<li><p><strong>Holistic:</strong> diffuse mode links several thoughts
+together.</p></li>
+</ol>
+<p>You may think there are so many problems in each chapter. Remember
+the <strong>Law of Serendipity</strong>: <em>Lady Luck favours the one
+who tries.</em> Focus on whatever section is in front of you; put the
+first concept in your library. The second will take less time, so carry
+on with the rest.</p>
+<h3 data-number="2.6"
+id="overlearning-einstellung-and-interleaving"><span
+class="header-section-number">2.6</span> Overlearning, Einstellung and
+interleaving</h3>
+<div class="description">
+<p>Redoing easy stuff you have already mastered gives an <em>illusion of
+competence</em>. Balance your study by focusing on the difficult
+parts.</p>
+<p>A phenomenon in which your initial simple thought – a pattern you
+have already built – may prevent a better solution from being found. Do
+not blindly start solving without understanding the lecture or the
+method. Practise going back and forth between problems and situations
+that require different thinking.</p>
+<p>Mix up your learning as much as you can. It builds flexibility and
+creativity.</p>
+</div>
+<p><em>Book to read:</em> <em>The Structure of Scientific
+Revolutions</em> – Thomas S. Kuhn.</p>
+<h3 data-number="2.7" id="summary-1"><span
+class="header-section-number">2.7</span> Summary</h3>
+<div class="summarybox">
+<div class="boxtitle">
+<p>Summary</p>
+</div>
+<ul>
+<li><p><strong>Chunks:</strong> pieces of information bound together by
+meaning. They can be simple. They are tools that fit like a ribbon in
+your working memory.</p></li>
+<li><p>Best built with <strong>focus</strong>, <strong>recall</strong>
+and <strong>transfer</strong>.</p></li>
+<li><p><strong>Interleave</strong> your practice.</p></li>
+<li><p><strong>Illusion of competence:</strong> test yourself, minimise
+highlighting, avoid practising only easy stuff.</p></li>
+<li><p><strong>Einstellung:</strong> give up the old pattern to learn a
+new idea.</p></li>
+<li><p>The <strong>Law of Serendipity</strong> might help.</p></li>
+</ul>
+</div>
+<h2 data-number="3" id="procrastination-memory"><span
+class="header-section-number">3</span> Procrastination &amp; memory</h2>
+<h3 data-number="3.1" id="tackling-procrastination"><span
+class="header-section-number">3.1</span> Tackling procrastination</h3>
+<ul>
+<li><p>Willpower is hard to build and uses a lot of mental
+resources.</p></li>
+<li><p><strong>The lazy person’s approach:</strong> good learning is
+built activity by activity, <em>brick by brick</em>, and should be
+enjoyable.</p></li>
+<li><p>Procrastination follows the pattern from earlier: unhappy feeling
+<span class="math inline">\rightarrow</span> switch to something
+pleasant <span class="math inline">\rightarrow</span> temporary
+happiness. Take control of it.</p></li>
+</ul>
+<h3 data-number="3.2" id="zombies-everywhere"><span
+class="header-section-number">3.2</span> Zombies everywhere</h3>
+<p>When given too much new information, your brain goes into “zombie
+mode”. Chunking is related to <strong>habit</strong>, and a habit is an
+energy saver. A habit has four parts:</p>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-7.svg" alt="image" /></p>
+</div>
+<h3 data-number="3.3" id="surfs-up-process-vs.-product"><span
+class="header-section-number">3.3</span> Surf’s up! Process
+vs. product</h3>
+<ul>
+<li><p>It is OK to start a study session with negative feelings. Tell
+yourself: <em>“Quit wasting time – start moving.”</em></p></li>
+<li><p><strong>Product</strong> (the outcome) is a trigger that starts
+procrastination – avoid focusing on it.</p></li>
+<li><p><strong>Process</strong> is about habits and the flow of time:
+focus on doing a Pomodoro, not on the outcome.</p></li>
+</ul>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-8.svg" alt="image" /></p>
+</div>
+<h3 data-number="3.4" id="harnessing-your-zombies-to-help-you"><span
+class="header-section-number">3.4</span> Harnessing your zombies to help
+you</h3>
+<p>You need to <em>overwrite</em> a habit by changing the reaction to
+the cue.</p>
+<ol>
+<li><p><strong>Cue:</strong> recognise what launches you into zombie
+procrastination mode. It depends on location, time, how you feel, and
+your reactions.</p></li>
+<li><p><strong>Routine:</strong> to rewire this, have a plan.</p></li>
+<li><p><strong>Reward:</strong> substitute a feeling of pride when you
+accomplish something. Bigger reward for bigger achievements.</p></li>
+<li><p><strong>Belief:</strong> believe you can beat
+procrastination.</p></li>
+</ol>
+<h3 data-number="3.5" id="juggling-life-and-learning"><span
+class="header-section-number">3.5</span> Juggling life and learning</h3>
+<ul>
+<li><p>Write your weekly key tasks in a planner journal.</p></li>
+<li><p>Write a to-do list the evening before. If you do not write tasks
+down, they take up space in your four working-memory slots.</p></li>
+<li><p>Planning well is part of trying to keep your eye on your learning
+goal.</p></li>
+</ul>
+<h3 data-number="3.6" id="summing-up-procrastination"><span
+class="header-section-number">3.6</span> Summing up procrastination</h3>
+<div class="summarybox">
+<div class="boxtitle">
+<p>Summary</p>
+</div>
+<ul>
+<li><p>Keep a planner journal.</p></li>
+<li><p>Commit to some tasks each day.</p></li>
+<li><p>Arrange your work into a series of small challenges.</p></li>
+<li><p>Delay rewards until you finish the task.</p></li>
+<li><p>Have backup plans for when you still procrastinate.</p></li>
+</ul>
+</div>
+<h3 data-number="3.7" id="diving-deeper-into-memory"><span
+class="header-section-number">3.7</span> Diving deeper into memory</h3>
+<ul>
+<li><p>We have outstanding visual memory.</p></li>
+<li><p>Try making a very memorable <strong>visual image</strong>
+representing one key item you want to remember. The funnier the image,
+the better.</p></li>
+<li><p>Repetition is important.</p></li>
+<li><p><strong>Flashcards:</strong> draw a symbol on one side and put
+the information on the other; remember what information is associated
+with the symbol.</p></li>
+</ul>
+<h3 data-number="3.8" id="what-is-long-term-memory"><span
+class="header-section-number">3.8</span> What is long-term memory?</h3>
+<ul>
+<li><p><strong>Memory consolidation:</strong> stabilising a memory over
+time.</p></li>
+<li><p><strong>Reconsolidation:</strong> memories can be modified when
+recalled (a source of <em>false memories</em>).</p></li>
+<li><p>It is more important to <strong>space</strong> learning over
+time.</p></li>
+<li><p>The brain has supporting cells called <strong>glial
+cells</strong>. The most abundant glial cell in the human brain is the
+<strong>astrocyte</strong>, which provides nutrients to
+neurons.</p></li>
+</ul>
+<div class="center">
+<p><img src="learning-how-to-learn/fig-9.svg" alt="image" /></p>
+</div>
+<h3 data-number="3.9" id="creating-meaningful-groups"><span
+class="header-section-number">3.9</span> Creating meaningful groups</h3>
+<ul>
+<li><p>Use <strong>mnemonics</strong>.</p></li>
+<li><p><strong>Memory palace technique:</strong> call to mind a visual
+place, such as a map of your house, and “place” the things you want to
+remember at locations in it.</p></li>
+</ul>
+<h3 data-number="3.10" id="summary-2"><span
+class="header-section-number">3.10</span> Summary</h3>
+<div class="summarybox">
+<div class="boxtitle">
+<p>Summary</p>
+</div>
+<ul>
+<li><p>You need long-term memory; spaced repetition helps. Beating
+procrastination is important for this.</p></li>
+<li><p>You can only keep about four items in working memory.</p></li>
+<li><p>We have a good visual memory system – the funnier the image, the
+better.</p></li>
+<li><p>Create meaningful groups; use the memory palace
+technique.</p></li>
+</ul>
+</div>
+<footer><a href="mailto:you@example.com">you@example.com</a></footer>
+</main><script>document.querySelectorAll("details.toc a").forEach(function(a){a.addEventListener("click",function(){document.querySelector("details.toc").open=false})})</script>
+</body></html>
