@@ -1,0 +1,483 @@
+%!TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathmorphing}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---------- Colours ----------
+\definecolor{main}{HTML}{1F4E79}
+\definecolor{accent}{HTML}{C0504D}
+\definecolor{soft}{HTML}{EAF1F8}
+\definecolor{sumcol}{HTML}{2E7D32}
+\definecolor{sumbg}{HTML}{EDF7EE}
+\definecolor{keycol}{HTML}{B26A00}
+\definecolor{keybg}{HTML}{FFF6E5}
+
+% ---------- Layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[itemize,1]{label=\textcolor{main}{$\blacktriangleright$}}
+\setlist[itemize,2]{label=\textcolor{main}{$\circ$}}
+
+\titleformat{\section}
+  {\Large\bfseries\color{main}}
+  {Week \thesection}{0.8em}{}
+  [\vspace{-0.5em}\textcolor{main}{\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\large\bfseries\color{main}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Learning How to Learn -- Notes}
+\fancyhead[R]{\small\color{gray}\leftmark}
+\fancyfoot[C]{\small\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+% ---------- Boxes ----------
+\newtcolorbox{summarybox}[1][Summary]{
+  enhanced,breakable,colback=sumbg,colframe=sumcol,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{keybox}[1][Key idea]{
+  enhanced,breakable,colback=keybg,colframe=keycol,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{tipbox}[1][Tip]{
+  enhanced,breakable,colback=soft,colframe=main,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\term}[1]{\textbf{\textcolor{accent}{#1}}}
+
+% ---------- TikZ styles ----------
+\tikzset{
+  box/.style={draw=main,fill=soft,rounded corners=3pt,align=center,
+              minimum height=0.8cm,inner sep=4pt,font=\small},
+  bigbox/.style={box,fill=main!85!black,text=white,font=\small\bfseries},
+  arr/.style={-{Stealth[length=2.2mm]},thick,main},
+  bump/.style={circle,draw=main,fill=main!25,minimum size=0.55cm,inner sep=0pt},
+}
+
+\begin{document}
+
+% ---------- Title ----------
+\begin{center}
+  {\Huge\bfseries\color{main} Learning How to Learn}\\[0.4em]
+  {\large Personal notes on the Coursera course}\\[0.3em]
+  {\small Typeset from handwritten notes}
+\end{center}
+\vspace{0.5em}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{What is learning, focus \& memory}
+%=====================================================================
+
+\subsection{What is learning?}
+
+What should you do when you cannot figure something out? There are two fundamentally different ways of thinking:
+
+\begin{itemize}
+  \item \term{Focused mode} -- concentrating on a problem using patterns that \emph{already exist} in your brain.
+  \item \term{Diffuse mode} -- the neural ``rest state''. It gives thoughts more room to wander, which is what you need when the problem requires \emph{new ideas}.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % Focused
+  \begin{scope}
+    \node[font=\bfseries\small,main] at (2,3.3) {Focused mode};
+    \draw[main,rounded corners=4pt] (0,0) rectangle (4,3);
+    \foreach \x/\y in {1.6/1.2,2.3/1.5,2.0/2.0,2.7/2.2,1.5/1.9,2.9/1.1}
+      \node[bump] at (\x,\y) {};
+    \draw[accent,thick,-{Stealth}] (1.2,0.4) -- (1.6,1.2) -- (2.3,1.5) -- (2.0,2.0)
+         -- (2.7,2.2) -- (2.9,1.1);
+    \node[font=\scriptsize,align=center] at (2,-0.45) {bumpers close together:\\thoughts stay in a small area};
+  \end{scope}
+  % Diffuse
+  \begin{scope}[xshift=6cm]
+    \node[font=\bfseries\small,main] at (2,3.3) {Diffuse mode};
+    \draw[main,rounded corners=4pt] (0,0) rectangle (4,3);
+    \foreach \x/\y in {0.7/0.9,3.3/0.8,2.0/1.5,0.8/2.4,3.2/2.4}
+      \node[bump] at (\x,\y) {};
+    \draw[accent,thick,-{Stealth}] (0.3,0.3) -- (0.7,0.9) -- (2.0,1.5) -- (3.2,2.4)
+         -- (3.3,0.8) -- (2.0,0.2);
+    \node[font=\scriptsize,align=center] at (2,-0.45) {bumpers far apart:\\more room for thinking};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{A little Dal\'i will do you}
+
+Using focused and diffuse modes together:
+
+\begin{itemize}
+  \item \textbf{A painter's example (Salvador Dal\'i):} he would fall asleep holding keys in his hand. When the keys dropped on the floor and woke him, he drew whatever he had just seen in that half-asleep state.
+  \item \textbf{Thomas Edison:} you need to do a little work every day.
+\end{itemize}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Analogies can help you learn.
+  \item Two modes exist: focused and diffuse.
+  \item Learning takes time.
+\end{itemize}
+\end{summarybox}
+
+\subsection{Procrastination preview}
+
+When you look at something you do not want to do, the \term{insular cortex} (the part of the brain linked to discomfort) registers an unhappy feeling and looks for a way to stop it.
+
+\begin{enumerate}[label=(\roman*)]
+  \item You feel an unhappy feeling.
+  \item You funnel your attention onto a more pleasant task.
+  \item You feel happy -- but only \emph{temporarily}.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm]
+  \node[box] (a) {Unpleasant task\\(insular cortex fires)};
+  \node[box,right=of a] (b) {Unhappy\\feeling};
+  \node[box,right=of b] (c) {Switch to a\\pleasant task};
+  \node[box,right=of c] (d) {Temporary\\relief};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}
+\end{center}
+
+\begin{tipbox}[Trick: the Pomodoro technique]
+Work for \textbf{25 minutes} of focus without interruption, then give yourself a \textbf{reward}.
+\end{tipbox}
+
+\subsection{Practice makes permanent}
+
+\begin{itemize}
+  \item In mathematics there are not many analogies -- the terms are more abstract. (What about love, hate, hope? Those are emotions: we can \emph{feel} them. Abstract mathematics has no such handle, so it needs more repetition.)
+  \item When you want to learn something, study hard by \textbf{focusing}.
+  \item Then take a break and shift your focus to something different for a while. During this time your brain's \textbf{diffuse mode} can work in the background and strengthen the concepts.
+  \item Pomodoro also helps with procrastination.
+\end{itemize}
+
+\subsection{Introduction to memory}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[bigbox,minimum width=3.6cm] (wm) at (0,0) {Working memory};
+  \node[font=\scriptsize,below=1pt of wm,align=center]
+    {what you are processing\\in your mind right now};
+  \node[bigbox,minimum width=3.6cm,fill=sumcol!85!black] (ltm) at (6.5,0) {Long-term memory};
+  \node[font=\scriptsize,below=1pt of ltm,align=center]
+    {like a storage room:\\space for billions of items};
+  \draw[arr,<->] (wm) -- (ltm) node[midway,above,font=\scriptsize] {practice};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Spaced repetition:} extend your practice over a number of days instead of cramming everything into one session. Each repeat slows the forgetting.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=2.2cm]
+  \draw[-{Stealth}] (0,0) -- (7.6,0) node[right,font=\scriptsize] {days};
+  \draw[-{Stealth}] (0,0) -- (0,1.15) node[above,font=\scriptsize] {retention};
+  \draw[main,thick,domain=0:1.6,samples=20] plot (\x,{exp(-1.9*\x)});
+  \draw[main,thick,domain=1.6:3.4,samples=20] plot (\x,{1*exp(-1.1*(\x-1.6))});
+  \draw[main,thick,domain=3.4:5.4,samples=20] plot (\x,{1*exp(-0.6*(\x-3.4))});
+  \draw[main,thick,domain=5.4:7.4,samples=20] plot (\x,{1*exp(-0.3*(\x-5.4))});
+  \foreach \x in {0,1.6,3.4,5.4}
+    \draw[accent,dashed] (\x,0) -- (\x,1);
+  \node[font=\scriptsize,accent] at (0,-0.15) {study};
+  \node[font=\scriptsize,accent] at (1.6,-0.15) {repeat};
+  \node[font=\scriptsize,accent] at (3.4,-0.15) {repeat};
+  \node[font=\scriptsize,accent] at (5.4,-0.15) {repeat};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Interview with Terrence Sejnowski}
+
+\emph{Computational neuroscientist.}
+
+\begin{itemize}
+  \item \textbf{Learning something new:} learn from experts, even in a boring lecture. There is no simple trick, but \emph{ask questions} to the instructor (active engagement).
+  \item \textbf{Diffuse mode:} walking or jogging helps in coming up with examples.
+  \item \textbf{Multitasking:} you cannot consciously do two things at the same time -- they get mixed up. What we call multitasking is really switching back and forth between tasks.
+  \item \textbf{Applying neuroscience to learning:} in the hippocampus, new neurons are born even in adulthood. Exercise helps produce such new neurons.
+  \item \textbf{Environment:} animals in an environment rich in interaction (rather than a bare cage) form stronger neural connections. So socialize and surround yourself with people.
+  \item \textbf{Working effectively:} a creative environment enhances your creativity. Isolated geniuses exist, but that is not the case for everyone.
+  \item \textbf{Test-taking is a skill:} do not get hung up when you cannot get something.
+  \item \textbf{Staying creative:} success does not necessarily come from being smart -- it needs passion and persistence. Do not give up.
+\end{itemize}
+
+\subsection{Summary}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Focused and diffuse thinking: remember the pinball analogy -- more concentration for focused thought, more room for thinking in diffuse mode.
+  \item Use the Pomodoro technique to help with procrastination.
+  \item Practice with repetition, especially for abstract topics.
+  \item Working memory has about \textbf{4 slots}, and things can fall off it. For the long term, practise so that things get stored in long-term memory (repetitive practice).
+  \item Sleep the night before, and exercise, both help learning.
+\end{itemize}
+\end{summarybox}
+
+%=====================================================================
+\section{Chunking}
+%=====================================================================
+
+\emph{Chunks are compact packages of information that you can access easily.} Related topics: illusions of competence, overlearning, interleaving.
+
+\subsection{What is a chunk?}
+
+\begin{itemize}
+  \item Chunking is the mental leap that unites bits of information through \textbf{meaning}.
+  \item Working memory has no interlocking feature: in chunking, the four slots focus on connecting parts of the brain to tie ideas together.
+  \item Under stress it is hard to make those connections.
+  \item One of the first steps to expertise in academic topics is to create \term{conceptual chunks} that gather bits of information through meaning.
+  \item A chunk is a \emph{network of neurons} that are used to firing together, so that you can think a thought or perform an action smoothly and effectively.
+  \item Focused practice and repetition create strong memory traces, which help create chunks.
+  \item The path to expertise is built little by little -- small chunks can become larger chunks.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.5cm]
+  \foreach \i/\x/\y in {1/0/0.6,2/0.9/-0.3,3/1.8/0.5,4/2.6/-0.4}
+    \node[circle,draw=main,fill=soft,minimum size=0.7cm,font=\scriptsize] (b\i) at (\x,\y) {bit};
+  \draw[arr,->] (3.4,0) -- node[above,font=\scriptsize]{meaning} (5.2,0);
+  \node[bigbox,minimum width=2.6cm,minimum height=1.1cm] at (6.8,0) {chunk};
+  \draw[arr,->] (8.2,0) -- node[above,font=\scriptsize]{practice} (10,0);
+  \node[bigbox,fill=sumcol!85!black,minimum width=2.6cm,minimum height=1.1cm] at (11.5,0) {larger chunk};
+\end{tikzpicture}
+\end{center}
+
+\subsection{How to form a chunk}
+
+\textbf{Part 1.} When learning new mathematics you are given sample problems because there is so much cognitive load on your brain. In solved examples, figure out \emph{why} each step is taken the way it is.
+
+\textbf{Part 2.} Chunking in history is different from chunking in chemistry, but the steps are similar:
+
+\begin{enumerate}
+  \item Focus your \textbf{undivided attention} on the information you want to chunk.
+  \item Understand the \textbf{basic idea}.
+  \item Gain \textbf{context}: see not just \emph{how} but \emph{when} you can use this chunk.
+  \item Go beyond the initial problem and see broadly -- repeat and practise with related and unrelated problems.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[box,minimum width=3.2cm,minimum height=1.4cm,align=left] (c) at (0,0)
+    {\textbf{Chunking}\\learn a problem-\\solving technique};
+  \node[box,minimum width=3.2cm,minimum height=1.4cm,align=left] (x) at (5,0)
+    {\textbf{Context}\\when to use that\\technique};
+  \node[box,minimum width=3.2cm,minimum height=1.4cm,align=left] (p) at (10,0)
+    {\textbf{Big picture}\\skim, audio lecture;\\learn major concepts first};
+  \draw[arr] (c)--(x); \draw[arr] (x)--(p);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Big picture:} skim the material or listen to an audio lecture, learn the major concepts first, then fill in the gaps (and use your chunks).
+
+\subsection{Illusions of competence}
+
+\begin{itemize}
+  \item \textbf{Recall:} re-reading is almost useless. Retrieving knowledge from memory helps deep learning and forming chunks, and frees space in working memory.
+  \item It is important to practise \textbf{problem solving}, not just look at solutions. You must have the information persistent in your memory.
+  \item \textbf{Highlighting and underlining} must be done carefully -- fewer highlights.
+  \item Looking at a book can make you feel you are learning it. \textbf{Test yourself} (mini-testing) on what you are learning.
+  \item \textbf{Value of making mistakes:} mistakes show where your thinking needs correcting.
+  \item Recalling material \emph{outside} the place where you learned it, and spacing your study, also help.
+\end{itemize}
+
+\subsection{What motivates you?}
+
+\emph{Neuromodulators} (chemicals in the brain):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{3cm}p{10.5cm}@{}}
+\hline
+\textbf{Acetylcholine} & Helps form connections between neurons while you focus. \\
+\textbf{Dopamine} & Reward signal; affects decision making. It motivates you to do something that gives a huge reward later. Lack of dopamine makes you not feel like doing things you used to like. \\
+\textbf{Serotonin} & Affects social life; linked to risk-taking behaviour. \\
+\hline
+\end{tabular}
+\end{center}
+
+\emph{Source: brainfacts.org.}
+
+\subsection{The value of a library of chunks}
+
+\begin{itemize}
+  \item The ability to combine chunks helps generate innovations. Gradually build chunks in your mind.
+  \item Chunking is not the only thing, but it is an important thing.
+  \item \textbf{Transfer:} the diffuse mode can help connect multiple chunks together.
+\end{itemize}
+
+Two ways to build a library of chunks:
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+  \item \textbf{Sequential:} each small step leads to the solution (focused mode).
+  \item \textbf{Holistic:} diffuse mode links several thoughts together.
+\end{enumerate}
+
+You may think there are so many problems in each chapter. Remember the \term{Law of Serendipity}: \emph{Lady Luck favours the one who tries.} Focus on whatever section is in front of you; put the first concept in your library. The second will take less time, so carry on with the rest.
+
+\subsection{Overlearning, Einstellung and interleaving}
+
+\begin{description}[leftmargin=1em,style=nextline]
+  \item[Overlearning] Redoing easy stuff you have already mastered gives an \emph{illusion of competence}. Balance your study by focusing on the difficult parts.
+  \item[Einstellung] A phenomenon in which your initial simple thought -- a pattern you have already built -- may prevent a better solution from being found. Do not blindly start solving without understanding the lecture or the method. Practise going back and forth between problems and situations that require different thinking.
+  \item[Interleaving] Mix up your learning as much as you can. It builds flexibility and creativity.
+\end{description}
+
+\emph{Book to read:} \textit{The Structure of Scientific Revolutions} -- Thomas S.\ Kuhn.
+
+\subsection{Summary}
+
+\begin{summarybox}
+\begin{itemize}
+  \item \textbf{Chunks:} pieces of information bound together by meaning. They can be simple. They are tools that fit like a ribbon in your working memory.
+  \item Best built with \textbf{focus}, \textbf{recall} and \textbf{transfer}.
+  \item \textbf{Interleave} your practice.
+  \item \textbf{Illusion of competence:} test yourself, minimise highlighting, avoid practising only easy stuff.
+  \item \textbf{Einstellung:} give up the old pattern to learn a new idea.
+  \item The \textbf{Law of Serendipity} might help.
+\end{itemize}
+\end{summarybox}
+
+%=====================================================================
+\section{Procrastination \& memory}
+%=====================================================================
+
+\subsection{Tackling procrastination}
+
+\begin{itemize}
+  \item Willpower is hard to build and uses a lot of mental resources.
+  \item \textbf{The lazy person's approach:} good learning is built activity by activity, \emph{brick by brick}, and should be enjoyable.
+  \item Procrastination follows the pattern from earlier: unhappy feeling $\rightarrow$ switch to something pleasant $\rightarrow$ temporary happiness. Take control of it.
+\end{itemize}
+
+\subsection{Zombies everywhere}
+
+When given too much new information, your brain goes into ``zombie mode''. Chunking is related to \term{habit}, and a habit is an energy saver. A habit has four parts:
+
+\begin{center}
+\begin{tikzpicture}[node distance=2.2cm]
+  \node[box,minimum width=2.6cm] (cue) {\textbf{Cue}\\trigger that launches\\zombie mode};
+  \node[box,minimum width=2.6cm,right=of cue] (rou) {\textbf{Routine}\\the zombie response\\your brain falls into};
+  \node[box,minimum width=2.6cm,right=of rou] (rew) {\textbf{Reward}\\procrastination\\rewards you with rest};
+  \node[box,minimum width=2.6cm,below=1.4cm of rou,fill=keybg,draw=keycol] (bel) {\textbf{Belief}\\if you do not believe you\\can change, you never will};
+  \draw[arr] (cue)--(rou); \draw[arr] (rou)--(rew);
+  \draw[arr,dashed,keycol] (bel)--(rou);
+  \draw[arr] (rew.south) |- ++(0,-0.4) -| (cue.south);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Surf's up! Process vs.\ product}
+
+\begin{itemize}
+  \item It is OK to start a study session with negative feelings. Tell yourself: \emph{``Quit wasting time -- start moving.''}
+  \item \textbf{Product} (the outcome) is a trigger that starts procrastination -- avoid focusing on it.
+  \item \textbf{Process} is about habits and the flow of time: focus on doing a Pomodoro, not on the outcome.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[box,fill=accent!15,draw=accent,minimum width=3.6cm] (pr) {\textbf{Product}\\outcome, finished result\\$\Rightarrow$ triggers procrastination};
+  \node[box,fill=sumbg,draw=sumcol,minimum width=3.6cm,right=2.5cm of pr] (pc) {\textbf{Process}\\habits, flow of time\\$\Rightarrow$ do a Pomodoro};
+  \draw[arr,<->] (pr)--(pc) node[midway,above,font=\scriptsize] {focus on};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Harnessing your zombies to help you}
+
+You need to \emph{overwrite} a habit by changing the reaction to the cue.
+
+\begin{enumerate}
+  \item \textbf{Cue:} recognise what launches you into zombie procrastination mode. It depends on location, time, how you feel, and your reactions.
+  \item \textbf{Routine:} to rewire this, have a plan.
+  \item \textbf{Reward:} substitute a feeling of pride when you accomplish something. Bigger reward for bigger achievements.
+  \item \textbf{Belief:} believe you can beat procrastination.
+\end{enumerate}
+
+\subsection{Juggling life and learning}
+
+\begin{itemize}
+  \item Write your weekly key tasks in a planner journal.
+  \item Write a to-do list the evening before. If you do not write tasks down, they take up space in your four working-memory slots.
+  \item Planning well is part of trying to keep your eye on your learning goal.
+\end{itemize}
+
+\subsection{Summing up procrastination}
+
+\begin{summarybox}
+\begin{itemize}
+  \item Keep a planner journal.
+  \item Commit to some tasks each day.
+  \item Arrange your work into a series of small challenges.
+  \item Delay rewards until you finish the task.
+  \item Have backup plans for when you still procrastinate.
+\end{itemize}
+\end{summarybox}
+
+\subsection{Diving deeper into memory}
+
+\begin{itemize}
+  \item We have outstanding visual memory.
+  \item Try making a very memorable \textbf{visual image} representing one key item you want to remember. The funnier the image, the better.
+  \item Repetition is important.
+  \item \textbf{Flashcards:} draw a symbol on one side and put the information on the other; remember what information is associated with the symbol.
+\end{itemize}
+
+\subsection{What is long-term memory?}
+
+\begin{itemize}
+  \item \term{Memory consolidation:} stabilising a memory over time.
+  \item \term{Reconsolidation:} memories can be modified when recalled (a source of \emph{false memories}).
+  \item It is more important to \textbf{space} learning over time.
+  \item The brain has supporting cells called \term{glial cells}. The most abundant glial cell in the human brain is the \term{astrocyte}, which provides nutrients to neurons.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[circle,draw=main,fill=soft,minimum size=1.2cm] (n) at (0,0) {neuron};
+  \node[star,star points=8,star point ratio=0.6,draw=sumcol,fill=sumbg,minimum size=1.5cm,font=\scriptsize,align=center] (a) at (4,0) {astro-\\cyte};
+  \draw[arr,->] (a) -- node[above,font=\scriptsize] {nutrients} (n);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Creating meaningful groups}
+
+\begin{itemize}
+  \item Use \term{mnemonics}.
+  \item \term{Memory palace technique:} call to mind a visual place, such as a map of your house, and ``place'' the things you want to remember at locations in it.
+\end{itemize}
+
+\subsection{Summary}
+
+\begin{summarybox}
+\begin{itemize}
+  \item You need long-term memory; spaced repetition helps. Beating procrastination is important for this.
+  \item You can only keep about four items in working memory.
+  \item We have a good visual memory system -- the funnier the image, the better.
+  \item Create meaningful groups; use the memory palace technique.
+\end{itemize}
+\end{summarybox}
+
+\end{document}

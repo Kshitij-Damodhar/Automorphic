@@ -1,0 +1,20 @@
+:root{--paper:#f5f7f6;--ink:#16212b;--muted:#56656f;--rule:#c9d3d8;--accent:#1f4e8c;--tag:#e3eaee}
+@media (prefers-color-scheme:dark){:root{--paper:#12181d;--ink:#e6ecef;--muted:#96a5af;--rule:#2b3740;--accent:#8fb6ec;--tag:#1d272e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 "Literata",Georgia,serif}
+main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 5rem}
+h1{font-size:2.3rem;line-height:1.15;margin:0 0 .75rem;font-weight:600;letter-spacing:-.01em}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{font-family:"Instrument Sans",system-ui,sans-serif;font-size:.92rem;display:flex;flex-wrap:wrap;gap:1.25rem;padding-bottom:1rem;margin-bottom:2.5rem;border-bottom:1px solid var(--rule)}
+.top a{color:var(--muted);text-decoration:none}
+.top a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent)}
+.lead{color:var(--muted);margin:0 0 2rem}
+.entry{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.entry h2{font-size:1.15rem;margin:0 0 .2rem;font-weight:600}
+.entry h2 a{color:var(--ink)}
+.entry p{margin:.2rem 0 .5rem;color:var(--muted);font-size:.98rem}
+.meta{font-family:"Instrument Sans",system-ui,sans-serif;font-size:.8rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
+.meta span{background:var(--tag);border-radius:4px;padding:.05rem .5rem}
+.sections .entry h2{font-size:1.3rem}
+footer{margin-top:3rem;font-family:"Instrument Sans",system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
